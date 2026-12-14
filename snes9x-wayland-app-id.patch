@@ -1,0 +1,29 @@
+diff --git a/gtk/src/gtk_s9x.cpp b/gtk/src/gtk_s9x.cpp
+index 577c7d4..bc49c10 100644
+--- a/gtk/src/gtk_s9x.cpp
++++ b/gtk/src/gtk_s9x.cpp
+@@ -51,7 +51,9 @@ static void S9xTerm(int signal)
+ 
+ int main(int argc, char *argv[])
+ {
+-    auto app = Gtk::Application::create("com.snes9x.gtk", Gio::APPLICATION_NON_UNIQUE);
++    // Change grogram name to match the Flatpak ID
++    g_set_prgname("com.snes9x.Snes9x");
++    auto app = Gtk::Application::create("com.snes9x.Snes9x", Gio::APPLICATION_NON_UNIQUE);
+ 
+     std::locale::global(std::locale(""));
+     bindtextdomain(GETTEXT_PACKAGE, SNES9XLOCALEDIR);
+diff --git a/gtk/src/gtk_s9xwindow.cpp b/gtk/src/gtk_s9xwindow.cpp
+index b7f2468..aaac298 100644
+--- a/gtk/src/gtk_s9xwindow.cpp
++++ b/gtk/src/gtk_s9xwindow.cpp
+@@ -752,7 +752,8 @@ bool Snes9xWindow::try_open_rom(std::string filename)
+     data.app_name = "Snes9x";
+     data.groups = { "cartridge" };
+     data.is_private = false;
+-    data.app_exec = Glib::get_prgname() + " %f";
++    // Change app_exec to match the upstream exec command
++    data.app_exec = "snes9x-gtk %f";
+     auto uri = Glib::filename_to_uri(filename);
+     Gtk::RecentManager::get_default()->add_item(uri, data);
+ 

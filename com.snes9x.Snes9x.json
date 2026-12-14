@@ -97,6 +97,10 @@
                 {
                     "type": "file",
                     "path": "com.snes9x.Snes9x.appdata.xml"
+                },
+                {
+                    "type": "patch",
+                    "path": "snes9x-wayland-app-id.patch"
                 }
             ]
         }
